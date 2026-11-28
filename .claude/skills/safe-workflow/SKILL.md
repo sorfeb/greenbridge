@@ -7,7 +7,7 @@ description: The order of work in greenbridge from a GitHub issue to an honestly
 
 Goal: a PR that is **honestly green**. Every job passes because the code is right, checked by the same gates as `main`.
 
-Repo rules live in `CLAUDE.md`. This page is only the order, and the steps that go wrong.
+Repo rules live in `AGENTS.md`. This page is only the order, and the steps that go wrong.
 
 ## Honestly green
 
