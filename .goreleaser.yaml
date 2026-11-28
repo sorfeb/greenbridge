@@ -65,12 +65,13 @@ homebrew_casks:
       zsh: completions/_gbridge
       fish: completions/gbridge.fish
     # Release binaries are unsigned (issue #28). Without this, Gatekeeper reports the
-    # download as damaged. `install` is the key in v2.18; v2.19 renames it install_steps.
+    # download as damaged. install_steps renders Homebrew's postflight_steps, which
+    # replaces the deprecated postflight (issue #85).
     hooks:
       post:
-        install: |
-          if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/gbridge"]
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/gbridge"]
           end
 
 scoops:
