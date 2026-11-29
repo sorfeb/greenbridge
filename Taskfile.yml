@@ -46,6 +46,10 @@ tasks:
     desc: Regenerate README art and the social preview from internal/brand
     cmds: [go generate ./internal/brand]
 
+  skills:
+    desc: Regenerate Claude Code's skill pointers from .agents/skills
+    cmds: [go generate ./internal/agentskills]
+
   vuln:
     desc: Known vulnerabilities in code gbridge actually calls
     cmds: ["{{.TOOL}} govulncheck ./..."]

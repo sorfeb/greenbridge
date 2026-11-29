@@ -1,6 +1,6 @@
 # greenbridge
 
-Rules only, for every coding agent (`CLAUDE.md` imports this file). Guardrails live in hooks (`.claude/hooks/`), workflows in skills (`.claude/skills/<name>/SKILL.md`; agents without skill loading read the file), lint policy in `.golangci.yml`. To change enforced behavior, change those, not this prose. Claude Code hooks don't run for other agents, so follow the rules they enforce by hand.
+Rules only, for every coding agent (`CLAUDE.md` imports this file). Guardrails live in hooks (`.claude/hooks/`), workflows in skills (`.agents/skills/<name>/SKILL.md`; agents without skill loading read the file), lint policy in `.golangci.yml`. To change enforced behavior, change those, not this prose. Claude Code hooks don't run for other agents, so follow the rules they enforce by hand.
 
 ## Commands
 
@@ -20,6 +20,7 @@ go tool -modfile tools.mod task --list  # everything else
 - Tests first. No tautological tests. Output that users see (banner, graph) is pinned by goldens.
 - `internal/brand/testdata/*.golden` are generated from `prototype/brand/bridges.prototype.html` on branch `prototype/brand-ascii-logo`. Change the prototype, regenerate, never hand-edit (a hook blocks it).
 - `.github/assets/` (README art, social preview) is generated from `internal/brand/art.go` by `task art`; a test fails when it is stale.
+- Edit skills in `.agents/skills/` only. `.claude/skills/` holds generated pointers for Claude Code: after adding, renaming, or removing a skill, or changing its frontmatter, run `task skills`; a test fails when they are stale. A skill only the user starts sets `disable-model-invocation: true`, plus `policy.allow_implicit_invocation: false` in its `agents/openai.yaml` for Codex.
 - Nothing about a user's work leaves the machine except timestamps and opaque IDs. Any change to what a mirror commit carries needs an issue first.
 - Terminal output degrades to plain text when the stream is not a terminal. Never print color or banners into a pipe.
 
