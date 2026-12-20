@@ -3,7 +3,7 @@ module github.com/sorfeb/greenbridge
 go 1.27
 
 require (
-	github.com/charmbracelet/lipgloss v1.1.0
+	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/charmbracelet/x/term v0.2.2
 )
 
